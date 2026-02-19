@@ -1,0 +1,10 @@
+com\menuconnect\Prato.class
+com\menuconnect\ControladorTelaCardapioCliente.class
+com\menuconnect\SistemaMenuConnect.class
+com\menuconnect\ControladorDashboardAdmin.class
+com\menuconnect\Cupom.class
+com\menuconnect\CupomDAO.class
+com\menuconnect\ConexaoBancoDados.class
+com\menuconnect\ControladorTelaLogin.class
+com\menuconnect\UsuarioDAO.class
+com\menuconnect\PratoDAO.class

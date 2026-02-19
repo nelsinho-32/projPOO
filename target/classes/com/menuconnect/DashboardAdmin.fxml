@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.menuconnect.ControladorDashboardAdmin">
+    
+    <HBox alignment="CENTER" spacing="50.0" style="-fx-background-color: #333333; -fx-padding: 15px;">
+        <Label text="Menu Connect - Painel de Administração" textFill="WHITE">
+            <font><Font name="System Bold" size="24.0"/></font>
+        </Label>
+        
+        <Button text="Sair do Sistema" onAction="#acaoSair" style="-fx-background-color: #ff4c4c; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+    </HBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        
+        <Tab text="🍽️ Gestão de Cardápio">
+            <VBox alignment="CENTER" spacing="15.0">
+                <padding>
+                    <Insets bottom="20.0" left="50.0" right="50.0" top="20.0"/>
+                </padding>
+                
+                <HBox spacing="20.0" alignment="CENTER">
+                    <VBox spacing="5.0" prefWidth="400.0">
+                        <Label text="Nome do Prato:" />
+                        <TextField fx:id="campoNomePrato" promptText="Ex: Hambúrguer Clássico" />
+                        <Label text="Descrição:" />
+                        <TextField fx:id="campoDescricaoPrato" />
+                    </VBox>
+                    <VBox spacing="5.0" prefWidth="200.0">
+                        <Label text="Preço (Ex: 25.50):" />
+                        <TextField fx:id="campoPrecoPrato" />
+                        <Label text="Categoria:" />
+                        <TextField fx:id="campoCategoriaPrato" />
+                    </VBox>
+                </HBox>
+
+                <Button fx:id="botaoSalvarPrato" text="Salvar / Atualizar Prato" onAction="#acaoSalvarPrato" prefWidth="300.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Label fx:id="rotuloMensagemSistema" text="" />
+
+                <TableView fx:id="tabelaPratos" prefHeight="250.0">
+                    <columns>
+                        <TableColumn fx:id="colunaId" prefWidth="50.0" text="ID" />
+                        <TableColumn fx:id="colunaNome" prefWidth="200.0" text="Nome" />
+                        <TableColumn fx:id="colunaDescricao" prefWidth="300.0" text="Descrição" />
+                        <TableColumn fx:id="colunaPreco" prefWidth="100.0" text="Preço (R$)" />
+                        <TableColumn fx:id="colunaCategoria" prefWidth="150.0" text="Categoria" />
+                    </columns>
+                </TableView>
+
+                <HBox alignment="CENTER" spacing="20.0">
+                    <Button text="Editar Selecionado" onAction="#acaoEditarPrato" style="-fx-background-color: #ffb732;" />
+                    <Button text="Excluir Selecionado" onAction="#acaoExcluirPrato" style="-fx-background-color: #ff4c4c; -fx-text-fill: white;" />
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <Tab text="🎟️ Marketing e Cupons">
+            <VBox alignment="CENTER" spacing="15.0">
+                <padding>
+                    <Insets bottom="20.0" left="50.0" right="50.0" top="20.0"/>
+                </padding>
+                
+                <Label text="Criar Novo Cupom de Desconto">
+                    <font><Font name="System Bold" size="18.0"/></font>
+                </Label>
+
+                <HBox spacing="20.0" alignment="CENTER">
+                    <VBox spacing="5.0" prefWidth="250.0">
+                        <Label text="Código do Cupom (Ex: BEMVINDO20):" />
+                        <TextField fx:id="campoCodigoCupom" promptText="Digite o código" />
+                    </VBox>
+                    <VBox spacing="5.0" prefWidth="250.0">
+                        <Label text="Desconto em % (Ex: 15.5):" />
+                        <TextField fx:id="campoDescontoCupom" promptText="Porcentagem" />
+                    </VBox>
+                </HBox>
+
+                <Button text="Salvar Cupom" onAction="#acaoSalvarCupom" prefWidth="200.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Label fx:id="rotuloMensagemCupom" text="" />
+
+                <TableView fx:id="tabelaCupons" prefHeight="200.0" maxWidth="600.0">
+                    <columns>
+                        <TableColumn fx:id="colunaCodigoCupom" prefWidth="250.0" text="Código Promocional" />
+                        <TableColumn fx:id="colunaDescontoCupom" prefWidth="150.0" text="Desconto (%)" />
+                        <TableColumn fx:id="colunaStatusCupom" prefWidth="150.0" text="Status (Ativo?)" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>

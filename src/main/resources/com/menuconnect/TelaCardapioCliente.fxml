@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="950.0" spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.menuconnect.ControladorTelaCardapioCliente">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <HBox alignment="CENTER" spacing="50.0">
+        <Label text="Menu Connect - Faça seu Pedido">
+            <font>
+                <Font name="System Bold" size="26.0"/>
+            </font>
+        </Label>
+        
+        <Button text="Sair / Logout" onAction="#acaoSair" style="-fx-background-color: #ff4c4c; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+    </HBox>
+    
+    <Label fx:id="rotuloMensagemCliente" text="" textFill="green">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Label>
+
+    <HBox spacing="20.0" alignment="CENTER">
+        
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+            <Label text="Cardápio Disponível">
+                <font><Font name="System Bold" size="16.0"/></font>
+            </Label>
+            
+            <TableView fx:id="tabelaCardapio" prefHeight="400.0">
+                <columns>
+                    <TableColumn fx:id="colunaNomeCardapio" prefWidth="200.0" text="Prato" />
+                    <TableColumn fx:id="colunaDescricaoCardapio" prefWidth="250.0" text="Descrição" />
+                    <TableColumn fx:id="colunaPrecoCardapio" prefWidth="90.0" text="Preço (R$)" />
+                </columns>
+            </TableView>
+            
+            <Button fx:id="botaoAdicionar" text="Adicionar ao Carrinho ➔" onAction="#acaoAdicionarAoCarrinho" prefWidth="200.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+        </VBox>
+
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+            <Label text="Seu Carrinho">
+                <font><Font name="System Bold" size="16.0"/></font>
+            </Label>
+            
+            <TableView fx:id="tabelaCarrinho" prefHeight="350.0">
+                <columns>
+                    <TableColumn fx:id="colunaNomeCarrinho" prefWidth="200.0" text="Prato" />
+                    <TableColumn fx:id="colunaPrecoCarrinho" prefWidth="100.0" text="Preço (R$)" />
+                </columns>
+            </TableView>
+            
+            <VBox alignment="CENTER_RIGHT" spacing="10.0" style="-fx-background-color: #f0f0f0; -fx-padding: 15px; -fx-border-color: #cccccc; -fx-border-radius: 5px; -fx-background-radius: 5px;">
+                
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <TextField fx:id="campoCupom" promptText="Tem um cupom?" prefWidth="150.0"/>
+                    <Button text="Aplicar" onAction="#acaoAplicarCupom" style="-fx-background-color: #ff9800; -fx-text-fill: white;"/>
+                </HBox>
+                
+                <Label fx:id="rotuloDesconto" text="Desconto: R$ 0.00" textFill="#4CAF50">
+                    <font><Font name="System Italic" size="14.0"/></font>
+                </Label>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <Label text="Total a Pagar:">
+                        <font><Font name="System Bold" size="18.0"/></font>
+                    </Label>
+                    <Label fx:id="rotuloValorTotal" text="R$ 0.00" textFill="#d32f2f">
+                        <font><Font name="System Bold" size="20.0"/></font>
+                    </Label>
+                </HBox>
+                
+                <Button fx:id="botaoFinalizar" text="Finalizar Pedido" onAction="#acaoFinalizarPedido" prefWidth="200.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <Button text="Remover Item Selecionado" onAction="#acaoRemoverDoCarrinho" style="-fx-text-fill: #d32f2f; -fx-background-color: transparent; -fx-underline: true;"/>
+            </VBox>
+        </VBox>
+
+    </HBox>
+</VBox>
